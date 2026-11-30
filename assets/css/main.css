@@ -938,13 +938,13 @@ strong {
   color: var(--text-dim);
 }
 
-/* Autumn promo + leaf fall (from digital menu) */
-.section-autumn-promo {
+/* Winter promo (no snowfall on main site) */
+.section-winter-promo {
   padding-top: clamp(20px, 3vw, 28px);
   padding-bottom: clamp(8px, 2vw, 16px);
 }
 
-.autumn-promo {
+.winter-promo {
   position: relative;
   overflow: hidden;
   padding: clamp(28px, 5vw, 44px) clamp(20px, 4vw, 36px);
@@ -955,12 +955,12 @@ strong {
     var(--surface);
 }
 
-.autumn-promo__body {
+.winter-promo__body {
   position: relative;
   z-index: 1;
 }
 
-.autumn-promo__eyebrow {
+.winter-promo__eyebrow {
   margin: 0 0 10px;
   font-size: var(--text-eyebrow);
   font-weight: 800;
@@ -969,7 +969,7 @@ strong {
   color: var(--accent-gold);
 }
 
-.autumn-promo__title {
+.winter-promo__title {
   margin: 0 0 clamp(14px, 2.5vw, 22px);
   font-size: clamp(1.55rem, 3.6vw, 2.35rem);
   font-weight: 800;
@@ -1050,240 +1050,13 @@ strong {
   }
 }
 
-.autumn-promo__lead {
+.winter-promo__lead {
   margin: 0;
   font-size: 0.9375rem;
   font-weight: 600;
   color: var(--text-muted);
 }
 
-.promo-fx {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-/* Лёгкий листопад на весь сайт — поверх контента, клики не ловит */
-.promo-fx--site {
-  position: fixed;
-  inset: 0;
-  z-index: 40;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.promo-fx--site .leaf {
-  filter: saturate(0.92) brightness(1.04);
-  animation-name: leaf-drop-soft;
-}
-
-.autumn-promo .promo-fx {
-  z-index: 0;
-}
-
-.leaf {
-  position: absolute;
-  top: -48px;
-  display: block;
-  width: var(--s, 22px);
-  height: calc(var(--s, 22px) * 1.4);
-  margin: 0;
-  border-radius: 2% 82% 12% 82%;
-  opacity: 0;
-  box-shadow:
-    inset -2px -3px 0 rgba(0, 0, 0, 0.18),
-    0 0 10px rgba(232, 163, 23, 0.25);
-  transform: translate3d(0, 0, 0) rotate(0deg);
-  will-change: transform, opacity;
-  animation: leaf-drop var(--t, 7s) linear var(--d, 0s) infinite;
-}
-
-.leaf::after {
-  content: "";
-  position: absolute;
-  left: 48%;
-  top: 10%;
-  width: 1.5px;
-  height: 74%;
-  background: rgba(0, 0, 0, 0.25);
-  border-radius: 1px;
-  transform: translateX(-50%) rotate(3deg);
-}
-
-.leaf--1 { background: linear-gradient(145deg, #e8a317, #b45309); }
-.leaf--2 { background: linear-gradient(145deg, #e07070, #8a0000); }
-.leaf--3 { background: linear-gradient(145deg, #d4a017, #92650a); }
-.leaf--4 { background: linear-gradient(145deg, #f07316, #c2410c); }
-
-@keyframes leaf-drop {
-  0% {
-    opacity: 0;
-    transform: translate3d(0, 0, 0) rotate(0deg);
-  }
-  6% {
-    opacity: 1;
-  }
-  85% {
-    opacity: 0.85;
-  }
-  100% {
-    opacity: 0.2;
-    transform: translate3d(var(--x, 24px), var(--fall, 640px), 0) rotate(var(--r, 360deg));
-  }
-}
-
-@keyframes leaf-drop-soft {
-  0% {
-    opacity: 0;
-    transform: translate3d(0, 0, 0) rotate(0deg);
-  }
-  8% {
-    opacity: 0.72;
-  }
-  80% {
-    opacity: 0.55;
-  }
-  100% {
-    opacity: 0.12;
-    transform: translate3d(var(--x, 24px), var(--fall, 900px), 0) rotate(var(--r, 360deg));
-  }
-}
-
-/* Не гасим листопад при prefers-reduced-motion — на Windows/Edge часто включён reduce */
-
-/* Poems */
-.poems-toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-sm);
-  margin: -4px 0 var(--space-sm);
-}
-
-.poems-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: clamp(10px, 1.4vw, 18px);
-  align-items: stretch;
-}
-
-.poems-grid.poems-grid--expanded {
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
-}
-
-.poems-controls {
-  display: flex;
-  flex: 1 1 auto;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-sm);
-  max-width: min(340px, 100%);
-}
-
-.poems-page-indicator {
-  flex: 1;
-  min-width: 0;
-  text-align: center;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  color: var(--text-dim);
-}
-
-.poems-show-all {
-  font-size: 0.8125rem;
-  padding: 10px var(--space-md);
-  flex-shrink: 0;
-}
-
-.poems-next {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  border: 1px solid rgba(201, 176, 103, 0.35);
-  background: rgba(26, 29, 36, 0.92);
-  color: var(--accent-gold);
-  font: inherit;
-  font-size: 1.2rem;
-  font-weight: 700;
-  line-height: 1;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.poems-next:hover {
-  border-color: rgba(201, 176, 103, 0.65);
-  color: #e2ce8d;
-}
-
-.poem-card.is-hidden {
-  display: none;
-}
-
-.poem-card {
-  padding: 18px 20px;
-  min-height: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 10px;
-}
-
-.poem-card__label {
-  display: block;
-  font-size: 0.625rem;
-  font-weight: 800;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: rgba(201, 176, 103, 0.75);
-}
-
-.poem-card__text {
-  margin: 0;
-  font-size: 0.9375rem;
-  font-weight: 600;
-  line-height: 1.45;
-  color: var(--text-muted);
-}
-
-.poem-card__text p {
-  margin: 0 0 0.15em;
-}
-
-.poem-card__text p:last-child {
-  margin-bottom: 0;
-}
-
-.poem-card__author {
-  margin: 0;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: #e07070;
-}
-
-.poem-card--cf {
-  position: relative;
-  padding-left: 22px;
-}
-
-.poem-card--cf::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 14px;
-  bottom: 14px;
-  width: 3px;
-  border-radius: 0 3px 3px 0;
-  background: var(--accent-gold);
-  opacity: 0.55;
-}
-
-/* Coffee calendar (мес. сетки) */
 .calendar-legend {
   margin: -6px 0 18px;
   font-size: 0.8125rem;
@@ -1854,8 +1627,7 @@ strong {
     max-width: min(22rem, 100%);
   }
 
-  .stories-list,
-  .poems-grid {
+  .stories-list {
     grid-template-columns: 1fr 1fr;
   }
 
@@ -2006,23 +1778,8 @@ strong {
     column-gap: 10px;
   }
 
-  .stories-list,
-  .poems-grid {
+  .stories-list {
     grid-template-columns: 1fr;
-  }
-
-  .poems-toolbar {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .poems-controls {
-    max-width: none;
-  }
-
-  .poems-show-all {
-    width: 100%;
-    justify-content: center;
   }
 
   .promo__offer {

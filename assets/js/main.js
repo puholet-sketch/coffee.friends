@@ -741,50 +741,6 @@ function whenGallerySectionReady(done) {
   io.observe(el);
 }
 
-function leafHtml(count = 12, { soft = false } = {}) {
-  return Array.from({ length: count }, (_, i) => {
-    const tone = (i % 4) + 1;
-    const delay = ((i * 0.45) % 5.2).toFixed(2);
-    const duration = (soft ? 7.2 : 5.8) + (i % 5) * (soft ? 1.35 : 1.1);
-    const left = (4 + (i * 7.1) % 92).toFixed(1);
-    const drift = ((i % 2 === 0 ? 1 : -1) * (18 + (i % 5) * 12)).toFixed(0);
-    const size = ((soft ? 14 : 18) + (i % 5) * (soft ? 4 : 5)).toFixed(0);
-    const spin = (i % 2 === 0 ? 1 : -1) * (280 + i * 32);
-    const softClass = soft ? " leaf--soft" : "";
-    return `<i class="leaf leaf--${tone}${softClass}" style="left:${left}%;--d:${delay}s;--t:${duration.toFixed(1)}s;--x:${drift}px;--s:${size}px;--r:${spin}deg" aria-hidden="true"></i>`;
-  }).join("");
-}
-
-function syncLeafFallDistance(fx) {
-  if (!fx) return;
-  const host = fx.closest(".autumn-promo") || fx;
-  const h = Math.max(
-    host.clientHeight || 0,
-    fx.clientHeight || 0,
-    fx.classList.contains("promo-fx--site") ? window.innerHeight : 360
-  );
-  fx.style.setProperty("--fall", `${h + 60}px`);
-}
-
-function initAutumnLeaves() {
-  const site = document.getElementById("siteLeaves");
-  const promo = document.getElementById("promoLeaves");
-  // Весь сайт — тише; блок скидки — плотнее
-  if (site) {
-    site.innerHTML = leafHtml(14, { soft: true });
-    syncLeafFallDistance(site);
-  }
-  if (promo) {
-    promo.innerHTML = leafHtml(16);
-    syncLeafFallDistance(promo);
-  }
-  const syncAll = () => {
-    if (site) syncLeafFallDistance(site);
-    if (promo) syncLeafFallDistance(promo);
-  };
-  window.addEventListener("resize", syncAll);
-  requestAnimationFrame(syncAll);
-}
 
 const PROMO_PCT_CYCLE_MS = 900;
 let promoPctRaf = 0;
@@ -868,121 +824,6 @@ function startPromoPctBoom() {
   promoPctRaf = requestAnimationFrame(tick);
 }
 
-function initPoemsPager() {
-  const grid = document.getElementById("poemsGrid");
-  const prevBtn = document.getElementById("poemsPrevBtn");
-  const nextBtn = document.getElementById("poemsNextBtn");
-  const indicator = document.getElementById("poemsPageIndicator");
-  const toggleAllBtn = document.getElementById("poemsShowAllBtn");
-  if (!grid || !nextBtn || !prevBtn || !toggleAllBtn) return;
-
-  fetch("assets/data/poems.json")
-    .then((r) => (r.ok ? r.json() : Promise.reject(new Error("poems"))))
-    .then((data) => {
-      const classic = Array.isArray(data.classic) ? data.classic : [];
-      const cf = Array.isArray(data.coffeeFriends) ? data.coffeeFriends : [];
-      const poems = [
-        ...classic.map((p) => ({ ...p, kind: "classic" })),
-        ...cf.map((p) => ({ ...p, kind: "cf" })),
-      ];
-      if (!poems.length) return;
-
-      grid.innerHTML = poems
-        .map((poem) => {
-          const lines = (poem.lines || []).map((line) => `<p>${escapeHtml(line)}</p>`).join("");
-          const isCf = poem.kind === "cf";
-          const label = isCf ? "CoffeeFriends" : "Классика";
-          return `
-            <article class="surface-card poem-card${isCf ? " poem-card--cf" : ""}">
-              <span class="poem-card__label">${label}</span>
-              <blockquote class="poem-card__text">${lines}</blockquote>
-              <p class="poem-card__author">— ${escapeHtml(poem.author || "")}</p>
-            </article>`;
-        })
-        .join("");
-
-      const allCards = Array.from(grid.querySelectorAll(".poem-card"));
-      const classicCards = allCards.filter((c) => !c.classList.contains("poem-card--cf"));
-      const cfCards = allCards.filter((c) => c.classList.contains("poem-card--cf"));
-      const pageSize = 3;
-      const pageCount = Math.max(
-        1,
-        Math.ceil(classicCards.length / pageSize),
-        Math.ceil(cfCards.length / pageSize)
-      );
-
-      let page = 0;
-      let expanded = false;
-
-      function setPagerVisibility() {
-        if (expanded) {
-          prevBtn.hidden = true;
-          nextBtn.hidden = true;
-          return;
-        }
-        const hidePager = pageCount <= 1;
-        prevBtn.hidden = hidePager;
-        nextBtn.hidden = hidePager;
-      }
-
-      function sliceFor(arr) {
-        if (arr.length === 0) return [];
-        const start = (page * pageSize) % arr.length;
-        return arr.slice(start, start + pageSize);
-      }
-
-      function renderPage() {
-        if (expanded) return;
-        const classicSlice = new Set(sliceFor(classicCards));
-        const cfSlice = new Set(sliceFor(cfCards));
-        allCards.forEach((card) => {
-          const visible = card.classList.contains("poem-card--cf")
-            ? cfSlice.has(card)
-            : classicSlice.has(card);
-          card.classList.toggle("is-hidden", !visible);
-        });
-        const pageLabel = `Порция стихов ${page + 1} из ${pageCount}`;
-        nextBtn.setAttribute("aria-label", `Следующая, ${pageLabel}`);
-        prevBtn.setAttribute("aria-label", `Предыдущая, ${pageLabel}`);
-        if (indicator) indicator.textContent = `${page + 1} / ${pageCount}`;
-        setPagerVisibility();
-      }
-
-      prevBtn.addEventListener("click", () => {
-        if (expanded) return;
-        page = (page - 1 + pageCount) % pageCount;
-        renderPage();
-      });
-
-      nextBtn.addEventListener("click", () => {
-        if (expanded) return;
-        page = (page + 1) % pageCount;
-        renderPage();
-      });
-
-      toggleAllBtn.addEventListener("click", () => {
-        expanded = !expanded;
-        toggleAllBtn.setAttribute("aria-expanded", expanded ? "true" : "false");
-        grid.classList.toggle("poems-grid--expanded", expanded);
-        if (expanded) {
-          allCards.forEach((card) => card.classList.remove("is-hidden"));
-          prevBtn.hidden = true;
-          nextBtn.hidden = true;
-          if (indicator) indicator.textContent = `Все · ${allCards.length}`;
-          toggleAllBtn.textContent = "Свернуть";
-        } else {
-          toggleAllBtn.textContent = "Показать все";
-          renderPage();
-        }
-      });
-
-      renderPage();
-    })
-    .catch(() => {
-      grid.innerHTML =
-        '<p class="lead">Стихи временно недоступны — загляните к нам на стойку.</p>';
-    });
-}
 
 loadMenuData().then(() => {
   renderDrinks();
@@ -992,6 +833,4 @@ whenGallerySectionReady(() => {
   loadGalleryManifest();
 });
 loadCoffeeCalendar();
-initAutumnLeaves();
 startPromoPctBoom();
-initPoemsPager();

@@ -26,7 +26,6 @@
   <link rel="stylesheet" href="assets/css/main.css">
 </head>
 <body>
-  <div class="promo-fx promo-fx--site" id="siteLeaves" aria-hidden="true"></div>
   <header class="hero" id="top">
     <nav class="nav" aria-label="Основная навигация">
       <a class="logo" href="#top" aria-label="CoffeeFriends">
@@ -38,7 +37,7 @@
         <a href="#drinks">Меню</a>
         <a href="#order">Заказ</a>
         <a href="#more">Ассортимент</a>
-        <a href="#autumn">Осень</a>
+        <a href="#promo">Акции</a>
         <a href="#gallery">Фото</a>
         <a href="#feedback">Написать</a>
       </div>
@@ -62,14 +61,13 @@
   </header>
 
   <main class="main">
-    <section class="section section-autumn-promo" id="autumn">
-      <div class="autumn-promo surface-card" id="autumnPromo">
-        <div class="promo-fx" id="promoLeaves" aria-hidden="true"></div>
-        <div class="autumn-promo__body">
-          <p class="autumn-promo__eyebrow">Всю осень</p>
-          <h2 class="autumn-promo__title">Скидосы всю осень!</h2>
+    <section class="section section-winter-promo" id="promo">
+      <div class="winter-promo surface-card" id="winterPromo">
+        <div class="winter-promo__body">
+          <p class="winter-promo__eyebrow">Всю зиму</p>
+          <h2 class="winter-promo__title">Скидки и акции всю зиму!</h2>
           <p class="promo__offer"><span class="promo__pct" id="promoPctBoom">20%</span> на комбо</p>
-          <p class="autumn-promo__lead">Подробности у бариста · 2 и 11 этаж, БЦ Китеж</p>
+          <p class="winter-promo__lead">Подробности у бариста · 2 и 11 этаж, БЦ Китеж</p>
         </div>
       </div>
     </section>
@@ -294,28 +292,6 @@
       </div>
     </section>
 
-    <section class="section section-poems section--tail" id="poems">
-      <div class="section-head">
-        <p class="eyebrow">Осень</p>
-        <h2>Осенние стихи</h2>
-        <p class="lead">Классика и короткие строки CoffeeFriends — под листопад и горячую чашку.</p>
-      </div>
-      <div class="poems-toolbar">
-        <div class="poems-controls" aria-live="polite">
-          <button type="button" class="poems-next" id="poemsPrevBtn" aria-label="Показать предыдущую порцию стихов">
-            <span aria-hidden="true">←</span>
-          </button>
-          <span class="poems-page-indicator" id="poemsPageIndicator" aria-live="polite"></span>
-          <button type="button" class="poems-next" id="poemsNextBtn" aria-label="Показать следующую порцию стихов">
-            <span aria-hidden="true">→</span>
-          </button>
-        </div>
-        <button type="button" class="btn btn-ghost poems-show-all" id="poemsShowAllBtn" aria-expanded="false">
-          Показать все
-        </button>
-      </div>
-      <div class="poems-grid" id="poemsGrid"></div>
-    </section>
   </main>
 
   <footer class="footer" id="contacts">
